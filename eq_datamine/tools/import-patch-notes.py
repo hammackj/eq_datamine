@@ -64,7 +64,7 @@ import re
 import sys
 import urllib.request
 
-UA = "Mozilla/5.0 (eqldb tools/import-patch-notes.py)"
+UA = "Mozilla/5.0 (eq_datamine import-patch-notes.py)"
 
 # The furniture, in the order it appears above the announcement proper. Each
 # is matched against a whole line.

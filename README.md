@@ -63,7 +63,8 @@ Keys: `P` present, `←` `→` step, `G` green screen, `H` hide the top bar,
 | `eq_datamine/spelltext.py` | Spell sentences and names (ported from eqdb) |
 | `eq_datamine/media.py` | Icons, renders, before/after images |
 | `eq_datamine/server.py`, `web/` | The local page |
-| `eq_datamine/tools/` | eqldb's patch-day tools, unchanged except `prepatch.py --snapshots` |
+| `eq_datamine/tools/` | The patch-day tools from eqldb, each reading the client's own files |
+| `docs/legends-datamining.md` | eqldb's patch-day notes: the traps, and the patch history |
 
 The tools under `eq_datamine/tools/` each start with a long docstring saying
 what they do and what went wrong once. Read those before changing them.
