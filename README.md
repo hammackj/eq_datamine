@@ -90,3 +90,5 @@ regenerated once the patcher has moved on.
 
 EverQuest is a registered trademark of Daybreak Game Company LLC. This
 project is not affiliated with Daybreak Game Company LLC.
+
+The code is MIT (`LICENSE`). The game data and art it reads are Daybreak's and are not in this repository.
