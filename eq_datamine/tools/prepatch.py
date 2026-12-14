@@ -145,34 +145,8 @@ def main():
     print(f"prepatch: {args.label} ready -- snapshot, zone objects, and {len(want):,} images "
           f"and archives in {copy} ({copied:,} copied, {kept:,} already there), every one "
           "matching the manifest", file=sys.stderr)
-    print(f"""
-After the patch, with <post> the new label (e.g. 2026-11-11-post-patch):
-
-  tools/snapshot-client.py --game-dir "$GAME" --label <post> --all-binaries
-  tools/zone-objects.py --game-dir "$GAME" --out snapshots/{args.game}/<post>/zone-objects.json
-  tools/diff-client.py {args.label} <post>
-  tools/diff-client.py {args.label} <post> --json - | tools/import-patches.py -
-  tools/diff-client.py {args.label} <post> --json - | \\
-      tools/patch-files.py - --out assets/patch-media/<post>/files.json
-  tools/zone-objects.py --diff snapshots/{args.game}/{args.label}/zone-objects.json \\
-      snapshots/{args.game}/<post>/zone-objects.json \\
-      --json assets/patch-media/<post>/zone-objects.json
-  tools/image-diff.py --old {copy} --new "$GAME" \\
-      --pre snapshots/{args.game}/{args.label} --post snapshots/{args.game}/<post> \\
-      --out assets/patch-media/<post>
-  tools/import-artes.py && tools/import-reincarnation.py
-  the client tables worker.sh loads from build/, or it reloads the old ones.
-  --game is eqldb.json's token, `eql`, as refresh.sh passes it: the deployed
-  tables carry it, and "EverQuest Legends" would relabel every row (17 Nov):
-  tools/import-spells.py "$GAME" --game eql -o build/spells.{args.game}.json
-  tools/extract-spell-icons.py "$GAME" -o assets/spells/{args.game}
-  tools/import-achievements-client.py --resources "$GAME/Resources" \\
-      --game eql -o build/achievements-client.{args.game}.json
-  tools/import-faction-client.py --resources "$GAME/Resources" --dbstr "$GAME/dbstr_us.txt" \\
-      --game eql -o build/faction-client.{args.game}.json
-  then commit, deploy/deploy.sh, deploy/worker.sh --client build
-  and last, once the patch page ships: tools/prepatch.py <post>, which
-  copies the patched images and deletes this copy""", file=sys.stderr)
+    # eq_datamine: eqldb's after-patch steps (import, build/, deploy) are gone;
+    # `datamine prepatch` prints what to run next.
 
 
 if __name__ == "__main__":
