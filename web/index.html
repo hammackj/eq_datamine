@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eq_datamine</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="brand">eq<span>_</span>datamine</div>
+  <div class="seg" id="games"></div>
+  <div class="seg" id="views">
+    <button data-view="reveal">Patch reveal</button>
+    <button data-view="browse">Browse</button>
+    <button data-view="art">Art &amp; models</button>
+  </div>
+  <div class="spacer"></div>
+  <label class="hint" title="Text size for recording">Size
+    <select id="scale"><option value="1">100%</option><option value="1.15">115%</option><option value="1.3">130%</option><option value="1.5">150%</option></select>
+  </label>
+  <button class="btn" id="green" title="Green screen background for compositing (G)">Green screen</button>
+  <button class="btn" id="hidebar" title="Hide this bar for a clean frame (H)">Hide bar</button>
+</header>
+<main id="main"><div class="loading">Loading</div></main>
+<div id="overlay"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

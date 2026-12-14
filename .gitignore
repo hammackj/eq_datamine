@@ -1,0 +1,10 @@
+# Local paths.
+datamine.json
+
+# Daybreak's files and art: client snapshots, re-encoded icons, renders,
+# before/after images. Kept on this machine, never redistributed.
+/snapshots/
+/cache/
+/media/
+
+__pycache__/

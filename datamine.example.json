@@ -1,0 +1,12 @@
+{
+  "games": {
+    "everquest": {
+      "game_dir": "/path/to/Installed Games/EverQuest"
+    },
+    "everquest-legends": {
+      "game_dir": "/path/to/Installed Games/EverQuest Legends"
+    }
+  },
+  "prepatch_copies": "~/eq-datamine-prepatch",
+  "port": 8790
+}
