@@ -56,8 +56,7 @@ class Config:
         self.media = self._dir(raw.get("media", "media"))
         # Pre-patch copies of loose images and model archives are gigabytes;
         # they live outside the checkout.
-        self.prepatch = pathlib.Path(os.path.expanduser(
-            raw.get("prepatch_copies", "~/eq-datamine-prepatch")))
+        self.prepatch = self._dir(raw.get("prepatch_copies", "~/eq-datamine-prepatch"))
         self.port = int(raw.get("port", 8790))
         self.games = {}
         for gid, base in DEFAULT_GAMES.items():
