@@ -92,8 +92,9 @@ traffic.
 - `maps/<subdir>/` folders are player map sets. Skip them.
 
 **The spell file**
-- `spells_us.txt` changed width twice: 174 to 190 columns on 17 Nov
-  (16 inserted before the effects string), then 191 on 1 Dec (one at 189).
+- `spells_us.txt` keeps changing width: 174 to 190 columns on 17 Nov
+  (16 inserted before the effects string), 191 on 1 Dec (one at 189), then
+  192 on 16 Dec (one at 190).
   Align row by row, and fail loudly on a width you don't know.
 - The game's spell window miscomputes formulas 106–138: Torment of Argli
   shows +6049, but the true effect is -2 per tick (107/108/120/122 decrease

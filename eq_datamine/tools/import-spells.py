@@ -95,7 +95,7 @@ MIN_FIELDS = 160
 #
 # The ids are shared: 100140730 is the haste line in both games. That is not
 # assumed, it is what LINE_PROOF checks.
-LINE_BY_FIELDS = {166: 164, 173: 165, 174: 166, 190: 166, 191: 166}
+LINE_BY_FIELDS = {166: 164, 173: 165, 174: 166, 190: 166, 191: 166, 192: 166}
 
 # Which expansion owns a spell, one-based into the client's own expansion
 # list — dbstr_us.txt type 20. Zero means none was set, which is most of the
@@ -108,7 +108,7 @@ LINE_BY_FIELDS = {166: 164, 173: 165, 174: 166, 190: 166, 191: 166}
 # It is the expansion that *owns* the spell rather than the one it first
 # appeared in: a classic spell revised later keeps its original tag, which is
 # why EverQuest's own bucket reaches level 75 rather than stopping at 50.
-EXPANSION_BY_FIELDS = {166: 135, 173: 136, 174: 137, 190: 137, 191: 137}
+EXPANSION_BY_FIELDS = {166: 135, 173: 136, 174: 137, 190: 137, 191: 137, 192: 137}
 
 # Values that mean "no line" rather than naming one.
 NO_LINE = {"", "0", "-99", "-1"}
@@ -117,7 +117,7 @@ NO_LINE = {"", "0", "-99", "-1"}
 # Zero-based, like the other field indices here.
 # Legends inserts a column before it, as it does for the line and expansion
 # fields, so this is keyed on the field count like they are.
-BASE_BY_FIELDS = {166: 132, 173: 133, 174: 134, 190: 134, 191: 134}
+BASE_BY_FIELDS = {166: 132, 173: 133, 174: 134, 190: 134, 191: 134, 192: 134}
 
 # Which dbstr row holds this spell's description. Zero-based.
 #
@@ -125,7 +125,7 @@ BASE_BY_FIELDS = {166: 132, 173: 133, 174: 134, 190: 134, 191: 134}
 # field here is not: the line, expansion and group columns all sit one place
 # later in Legends, so Legends inserts its extra column somewhere after 85 and
 # before 132. Checked rather than assumed — see DESCRIPTION_PROOF.
-DESCRIPTION_BY_FIELDS = {166: 85, 173: 85, 174: 86, 190: 86, 191: 86}
+DESCRIPTION_BY_FIELDS = {166: 85, 173: 85, 174: 86, 190: 86, 191: 86, 192: 86}
 
 # Legends inserts exactly one column, at index 132.
 #
@@ -159,7 +159,14 @@ SECOND_INSERT = 74
 # of 74,024 shared spells are the old row with a `0` inserted there, and 189
 # is the only index that fits every one; the other 49 are real edits. One
 # spell reads 20 in it and nothing reads it yet.
-WIDE_LAYOUTS = (174, 190, 191)
+#
+# The 16 December 2026 patch inserted one more, at index 190, ahead of the
+# effects string again: 192 fields. Aligned against the 10 Dec file: 73,870
+# of 74,033 shared spells are the old row with one value inserted there, and
+# 190 is the only index that fits them; the other 163 are real edits. It is
+# 0 on 72,691 spells and a small number (1, 5, 2, 13, 9, ...) on the rest;
+# nothing reads it yet.
+WIDE_LAYOUTS = (174, 190, 191, 192)
 
 
 def legends_shift(idx, width):
