@@ -65,6 +65,13 @@ traffic.
   install, so hash the install against the manifest the day before.
   A hotfix between two snapshots gets its own patches.json row: import the
   diff, then set `date` to the patcher-log day.
+- A hotfix can land while a snapshot is being taken. On 16 Dec one
+  patched 10 files at 08:35 during a retake: the result held the new
+  `uifiles` and the old `eqgame.exe` and `dbstr_us.txt`, a client that never
+  existed. Before a snapshot, the last run in `.DownloadInfo.txt` must have
+  ended ("Finished downloading" or "All files are up to date"). Afterwards,
+  nothing but launcher logs and `.ini` files may be newer than the snapshot.
+  A mixed snapshot is thrown away, never repaired.
 
 **Proving the diff found everything**
 - `<game>/.DownloadInfo.txt` is the patcher's own log. It is append-only
@@ -156,3 +163,6 @@ traffic.
 - 8 Dec: Rulers of Kunark launched. A hotfix at 13:12 changed spells.
 - 10 Dec: Kerran starting standing with 5 Cabilis factions -1000 → -50;
   Venril Sathir's faction ceiling 2000 → -501.
+- 16 Dec: spells 192 columns (one at 190). Sacrifice now costs an unspent
+  AA point; Kunark ports renamed. Hotfix at 08:35: Sacrifice's text, and
+  Foreign Quarter Inhabitants renamed Foreign Explorers.
